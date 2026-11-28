@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sari-Sari Inventory Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>🛒 Sari-Sari Store</h2>
+    <p class="subtitle">Inventory Tracker</p>
+
+    <button onclick="showPage('dashboard')">🏠 Dashboard</button>
+    <button onclick="showPage('products')">📦 Products</button>
+    <button onclick="showPage('sales')">💰 Sales</button>
+</div>
+
+<div class="main">
+
+    <header>
+        <h2>Sari-Sari Inventory Tracker</h2>
+        <p>Manage your store products and sales.</p>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="page">
+        <h2>Dashboard</h2>
+
+        <div class="cards">
+            <div class="card">
+                <h3>Total Products</h3>
+                <h1 id="totalProducts">0</h1>
+            </div>
+
+            <div class="card">
+                <h3>Total Stocks</h3>
+                <h1 id="totalStocks">0</h1>
+            </div>
+
+            <div class="card">
+                <h3>Low Stock</h3>
+                <h1 id="lowStocks">0</h1>
+            </div>
+
+            <div class="card">
+                <h3>Total Sales</h3>
+                <h1 id="totalSales">₱0</h1>
+            </div>
+        </div>
+
+        <h2>Recent Products</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                </tr>
+            </thead>
+            <tbody id="recentProducts"></tbody>
+        </table>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="products" class="page hidden">
+        <h2>Product Management</h2>
+
+        <div class="form">
+            <input type="text" id="productName" placeholder="Product Name">
+
+            <select id="category">
+                <option value="">Select Category</option>
+                <option>Food</option>
+                <option>Drinks</option>
+                <option>Snacks</option>
+                <option>Household</option>
+                <option>Personal Care</option>
+            </select>
+
+            <input type="number" id="price" placeholder="Price">
+            <input type="number" id="stock" placeholder="Quantity">
+
+            <button onclick="addProduct()">Add Product</button>
+        </div>
+
+        <input type="text" id="search" placeholder="Search product..." oninput="displayProducts()">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Product Name</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="productTable"></tbody>
+        </table>
+    </section>
+
+    <!-- SALES -->
+    <section id="sales" class="page hidden">
+        <h2>Sales Management</h2>
+
+        <div class="form">
+            <select id="saleProduct">
+                <option value="">Select Product</option>
+            </select>
+
+            <input type="number" id="saleQuantity" placeholder="Quantity Sold">
+
+            <button onclick="addSale()">Record Sale</button>
+        </div>
+
+        <h3>Sales History</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Total Amount</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody id="salesTable"></tbody>
+        </table>
+    </section>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
